@@ -150,7 +150,8 @@ export class UserService {
 
   async pagar(monto: number, token: string): Promise<any> {
     try {
-      const url = 'http://localhost:8000/api/usuarios/pagar';
+      const apiRemote = this.configService.get<string>('API_REMOTE') || process.env.API_REMOTE;
+      const url = `${apiRemote}/usuarios/pagar`;
       
       const response = await firstValueFrom(
         this.httpService.post(url, { monto }, {
@@ -177,7 +178,8 @@ export class UserService {
 
   async validarPago(codigo: string, token: string): Promise<any> {
     try {
-      const url = 'http://localhost:8000/api/usuarios/confirmar-pago';
+      const apiRemote = this.configService.get<string>('API_REMOTE') || process.env.API_REMOTE;
+      const url = `${apiRemote}/usuarios/confirmar-pago`;
       
       const response = await firstValueFrom(
         this.httpService.post(url, { codigo }, {
@@ -204,7 +206,8 @@ export class UserService {
 
   async saldo(token: string): Promise<any> {
     try {
-      const url = 'http://localhost:8000/api/usuarios/saldo';
+      const apiRemote = this.configService.get<string>('API_REMOTE') || process.env.API_REMOTE;
+      const url = `${apiRemote}/usuarios/saldo`;
       
       const response = await firstValueFrom(
         this.httpService.get(url, {
