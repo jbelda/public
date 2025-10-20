@@ -69,9 +69,64 @@ export class AuthService {
     }
   }
 
+  async verify(token: string): Promise<any> {
+    try {
+      const apiRemote = this.configService.get<string>('API_REMOTE') || process.env.API_REMOTE;
+      const url = `${apiRemote}/auth/verify`;
+      
+      const response = await firstValueFrom(
+        this.httpService.get(url, {
+          headers: {
+            'Authorization': token,
+            'Content-Type': 'application/json'
+          }
+        })
+      );
+      
+      return response.data;
+    } catch (error) {
+      if (error.response) {
+        return error.response.data;
+      } else {
+        return {
+          success: false,
+          message: 'Error de conexión con el servidor de autenticación',
+          status: 503
+        };
+      }
+    }
+  }
+
+  async refresh(token: string): Promise<any> {
+    try {
+      const apiRemote = this.configService.get<string>('API_REMOTE') || process.env.API_REMOTE;
+      const url = `${apiRemote}/auth/refresh`;
+      
+      const response = await firstValueFrom(
+        this.httpService.post(url, {}, {
+          headers: {
+            'Authorization': token,
+            'Content-Type': 'application/json'
+          }
+        })
+      );
+      
+      return response.data;
+    } catch (error) {
+      if (error.response) {
+        return error.response.data;
+      } else {
+        return {
+          success: false,
+          message: 'Error de conexión con el servidor de autenticación',
+          status: 503
+        };
+      }
+    }
+  }
+
   // TODO: Implementar otros métodos de autenticación
   // - register()
   // - validateUser()
   // - generateToken()
-  // - verifyToken()
 }

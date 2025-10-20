@@ -1,4 +1,4 @@
-import { Controller, Post, Body, Headers } from '@nestjs/common';
+import { Controller, Post, Get, Body, Headers } from '@nestjs/common';
 import { AuthService } from '../services/auth.service';
 import { LoginModel } from '../models/login.model';
 
@@ -14,5 +14,10 @@ export class AuthController {
   @Post('logout')
   async logout(@Headers('authorization') auth: string) {
     return await this.authService.logout(auth);
+  }
+
+  @Get('verify')
+  async verify(@Headers('authorization') auth: string) {
+    return await this.authService.verify(auth);
   }
 }

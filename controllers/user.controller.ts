@@ -10,6 +10,11 @@ export class UserController {
     return await this.userService.getUsers();
   }
 
+  @Get('saldo')
+  async saldo(@Headers('authorization') auth: string) {
+    return await this.userService.saldo(auth);
+  }
+
   @Get(':id')
   async getUserById(@Param('id') id: string) {
     return await this.userService.getUserById(id);

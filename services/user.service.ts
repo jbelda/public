@@ -201,4 +201,31 @@ export class UserService {
       }
     }
   }
+
+  async saldo(token: string): Promise<any> {
+    try {
+      const url = 'http://localhost:8000/api/usuarios/saldo';
+      
+      const response = await firstValueFrom(
+        this.httpService.get(url, {
+          headers: {
+            'Authorization': token,
+            'Content-Type': 'application/json'
+          }
+        })
+      );
+      
+      return response.data;
+    } catch (error) {
+      if (error.response) {
+        return error.response.data;
+      } else {
+        return {
+          success: false,
+          message: 'Error de conexión con el servidor',
+          status: 503
+        };
+      }
+    }
+  }
 }
